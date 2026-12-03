@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "author": "Sai Bharat Sadwik KAMBAMPATI",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 10.2, "left": -0.6, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -90,
+      "left": 42.2,
+      "attrs": { "color": "red", "flip": "1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -34.45,
+      "left": 76.8,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -63.77, "left": 332.8, "attrs": {} },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -245.6,
+      "left": 127.02,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -256,
+      "left": 231.2,
+      "rotate": 90,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "led1:C", "r1:1", "green", [ "v19.2", "h9.6" ] ],
+    [ "r1:2", "uno:GND.1", "green", [ "v19.2", "h-1.2" ] ],
+    [ "lcd1:VSS", "uno:GND.3", "black", [ "v144", "h-182.4" ] ],
+    [ "uno:5V", "lcd1:VDD", "red", [ "v48.5", "h214.4", "v-163.2" ] ],
+    [ "pir1:OUT", "lcd1:V0", "green", [ "v28.8", "h105.46", "v182.4", "h96.3" ] ],
+    [ "pir1:GND", "uno:GND.1", "black", [ "v86.4", "h-77.06" ] ],
+    [ "pir1:VCC", "uno:5V", "red", [ "v0" ] ],
+    [ "lcd1:D7", "uno:7", "green", [ "v28.8", "h-268.5" ] ],
+    [ "lcd1:K", "uno:GND.2", "green", [ "v201.6", "h-336" ] ],
+    [ "lcd1:A", "uno:5V", "green", [ "v153.6", "h-307.3" ] ],
+    [ "uno:4", "lcd1:D5", "green", [ "v134.4", "h167.1" ] ],
+    [ "lcd1:D4", "uno:5", "green", [ "v38.4", "h-268.8" ] ],
+    [ "lcd1:D6", "uno:3", "green", [ "v48", "h-239.8" ] ],
+    [ "lcd1:E", "uno:11", "green", [ "v57.6", "h-268.8" ] ],
+    [ "lcd1:RW", "uno:GND.3", "green", [ "v172.8", "h-230.5" ] ],
+    [ "lcd1:RS", "uno:12", "green", [ "v76.8", "h0.3", "v-28.8", "h-259.2" ] ],
+    [ "uno:A0", "ldr1:AO", "green", [ "v-345.7", "h90.2" ] ],
+    [ "ldr1:GND", "uno:GND.1", "black", [ "v140.5", "h-207.5" ] ],
+    [ "ldr1:VCC", "uno:5V", "red", [ "v63.7", "h-25.5", "v403.2", "h-134.4" ] ],
+    [ "uno:9", "led1:A", "green", [ "v-38.4", "h-104.8" ] ]
+  ],
+  "dependencies": {}
+}
